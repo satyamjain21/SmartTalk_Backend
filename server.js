@@ -13,8 +13,6 @@ import { app, server } from "./config/socket.js";
 import groupRoutes from "./routes/groupRoutes.js";
 
 dotenv.config();
-
-const PORT = process.env.PORT;
 const __dirname = path.resolve();
 
 app.use(express.json({ limit: "10mb" }));
@@ -41,6 +39,7 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
+const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   console.log("server is running on PORT:" + PORT);
   connectDB();
